@@ -1,0 +1,145 @@
+1️⃣ Laravel Project Banana
+composer create-project laravel/laravel backend
+
+cd backend
+
+php artisan serve
+
+
+Laravel chal gaya ✔️
+(Default: http://127.0.0.1:8000
+)
+
+
+2️⃣ Database Connect Karna
+
+.env file me ye set kar:
+
+DB_DATABASE=your_db_name
+DB_USERNAME=root
+DB_PASSWORD= 
+
+
+3️⃣ Sanctum Install (Authentication ke liye)
+composer require laravel/sanctum
+
+php artisan vendor:publish --provider="Laravel\Sanctum\SanctumServiceProvider"
+
+php artisan migrate
+
+
+app/Http/Kernel.php me middleware add kar:
+
+\Laravel\Sanctum\Http\Middleware\EnsureFrontendRequestsAreStateful::class,
+
+
+4️⃣ CORS Enable Karna
+
+config/cors.php me:
+
+'allowed_origins' => ['http://localhost:3000'],
+
+
+phir
+
+php artisan config:cache
+
+
+
+5️⃣ Model + Migration Banana (Posts)
+php artisan make:model Post -m
+
+Migration file me likh:
+$table->string('title');
+$table->string('author');
+$table->string('category');
+$table->string('status');
+
+
+save → then run:
+
+php artisan migrate
+
+6️⃣ Controller Banana
+php artisan make:controller PostController
+
+7️⃣ API Routes Banana
+
+routes/api.php me:
+
+Route::get('/get-all-post',[PostController::class,'index']);
+Route::post('/create-post',[PostController::class,'store']);
+Route::get('/edit-post/{id}',[PostController::class,'show']);
+Route::post('/update-post/{id}',[PostController::class,'update']);
+Route::post('/delete-post',[PostController::class,'destroy']);
+
+8️⃣ Sanctum Auth Routes
+php artisan make:controller AuthController
+
+
+routes/api.php me:
+
+Route::post('/register',[AuthController::class,'register']);
+Route::post('/login',[AuthController::class,'login']);
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::post('/logout',[AuthController::class,'logout']);
+});
+
+9️⃣ React App Banana (Frontend)
+cd ..
+npx create-react-app frontend
+cd frontend
+
+
+🔟 Axios Install
+npm install axios react-router-dom moment bootstrap
+
+
+1️⃣1️⃣ Bootstrap Import
+
+index.js me:
+
+import 'bootstrap/dist/css/bootstrap.min.css';
+import 'bootstrap/dist/js/bootstrap.bundle.min.js
+
+
+1️⃣2️⃣ API Config File
+
+src/api/api.js
+
+import axios from "axios";
+
+export default axios.create({
+  baseURL: "http://127.0.0.1:8000/api"
+});
+
+
+1️⃣3️⃣ React Router Setup
+npm start
+
+1️⃣4️⃣ CRUD Pages Banao
+
+✔ Create Post
+✔ Edit Post
+✔ List Page
+✔ Delete Modal
+
+
+1️⃣5️⃣ Sanctum Token Ke Sath Requests
+
+Login ke baad token save kar:
+
+localStorage.setItem("token", response.data.token);
+
+
+Axios me header set:
+
+axios.defaults.headers.common['Authorization'] = 
+    `Bearer ${localStorage.getItem("token")}`;
+
+    1️⃣6️⃣ Laravel Start
+php artisan serve
+
+🟢 React Start
+npm start
